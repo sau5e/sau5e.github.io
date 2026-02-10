@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>sau5age's blog | a fortress on the internet</title>
+  <meta name="description" content="a fortress on the internet for poorly researched ideas">
+  
+  <style>
+    /* Reset and Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      font-size: 16px;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #111;
+      background-color: #fdfdfd;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-feature-settings: "kern" 1;
+      -moz-font-feature-settings: "kern" 1;
+      -o-font-feature-settings: "kern" 1;
+      font-feature-settings: "kern" 1;
+      font-kerning: normal;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+    
+    /* Header */
+    .site-header {
+      border-top: 5px solid #424242;
+      border-bottom: 1px solid #e8e8e8;
+      min-height: 55.95px;
+      position: relative;
+    }
+    
+    .wrapper {
+      max-width: -webkit-calc(800px - (30px * 2));
+      max-width: calc(800px - (30px * 2));
+      margin-right: auto;
+      margin-left: auto;
+      padding-right: 30px;
+      padding-left: 30px;
+    }
+    
+    .site-header .wrapper {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    
+    .site-title {
+      font-size: 26px;
+      font-weight: 300;
+      line-height: 54px;
+      letter-spacing: -1px;
+      margin-bottom: 0;
+      float: left;
+      text-decoration: none;
+      color: #424242;
+    }
+    
+    .site-title:hover {
+      text-decoration: none;
+    }
+    
+    .site-nav {
+      float: right;
+      line-height: 54px;
+    }
+    
+    .page-link {
+      color: #111;
+      line-height: 1.5;
+      margin-left: 20px;
+      text-decoration: none;
+    }
+    
+    .page-link:hover {
+      text-decoration: underline;
+    }
+    
+    /* Main Content */
+    .page-content {
+      padding: 30px 0;
+      flex: 1;
+    }
+    
+    .home {
+      margin-bottom: 30px;
+    }
+    
+    .post-list-heading {
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+    
+    .post-list {
+      margin-left: 0;
+      list-style: none;
+    }
+    
+    .post-list > li {
+      margin-bottom: 30px;
+    }
+    
+    .post-meta {
+      font-size: 14px;
+      color: #828282;
+      display: block;
+      margin-bottom: 5px;
+    }
+    
+    .post-list h3 {
+      font-size: 24px;
+      font-weight: 400;
+      margin: 0;
+    }
+    
+    .post-link {
+      display: block;
+      font-size: 24px;
+      color: #2a7ae2;
+      text-decoration: none;
+    }
+    
+    .post-link:hover {
+      text-decoration: underline;
+    }
+    
+    .post-link:visited {
+      color: #1756a9;
+    }
+    
+    .rss-subscribe {
+      margin-top: 40px;
+      font-size: 15px;
+      color: #828282;
+    }
+    
+    .rss-subscribe a {
+      color: #2a7ae2;
+      text-decoration: none;
+    }
+    
+    .rss-subscribe a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid #e8e8e8;
+      padding: 30px 0;
+      background-color: #f9f9f9;
+    }
+    
+    .footer-heading {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    
+    .contact-list,
+    .social-media-list {
+      list-style: none;
+      margin-left: 0;
+    }
+    
+    .footer-col-wrapper {
+      font-size: 15px;
+      color: #828282;
+      margin-left: -15px;
+    }
+    
+    .footer-col {
+      float: left;
+      margin-bottom: 15px;
+      padding-left: 15px;
+    }
+    
+    .footer-col-1 {
+      width: -webkit-calc(35% - (30px / 2));
+      width: calc(35% - (30px / 2));
+    }
+    
+    .footer-col-2 {
+      width: -webkit-calc(20% - (30px / 2));
+      width: calc(20% - (30px / 2));
+    }
+    
+    .footer-col-3 {
+      width: -webkit-calc(45% - (30px / 2));
+      width: calc(45% - (30px / 2));
+    }
+    
+    .footer-col-wrapper::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+    
+    .contact-list li,
+    .social-media-list li {
+      margin-bottom: 5px;
+    }
+    
+    .contact-list a,
+    .social-media-list a,
+    .footer-col-3 a {
+      color: #2a7ae2;
+      text-decoration: none;
+    }
+    
+    .contact-list a:hover,
+    .social-media-list a:hover,
+    .footer-col-3 a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Mobile Responsive */
+    @media screen and (max-width: 800px) {
+      .footer-col-1,
+      .footer-col-2 {
+        width: -webkit-calc(50% - (30px / 2));
+        width: calc(50% - (30px / 2));
+      }
+      
+      .footer-col-3 {
+        width: -webkit-calc(100% - (30px / 2));
+        width: calc(100% - (30px / 2));
+      }
+    }
+    
+    @media screen and (max-width: 600px) {
+      .site-nav {
+        position: absolute;
+        top: 9px;
+        right: 15px;
+      }
+      
+      .footer-col {
+        float: none;
+        width: -webkit-calc(100% - (30px / 2));
+        width: calc(100% - (30px / 2));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header" role="banner">
+    <div class="wrapper">
+      <a class="site-title" rel="author" href="../index.html">The salt is here</a>
+      <nav class="site-nav">
+        <a class="page-link" href="../index.html">home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content" aria-label="Content">
+    <div class="wrapper">
+      <div class="home">
+        <h2 class="post-list-heading">Posts</h2>
+        
+        <ul class="post-list">
+          <li>
+            <span class="post-meta">Feb 8, 2026</span>
+            <h3>
+              <a class="post-link" href="posts/how-to-not-be-a-noob.html">
+                How to Not Be a Noob
+              </a>
+            </h3>
+          </li>
+        </ul>
+
+        <p class="rss-subscribe">more coming soon...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <h2 class="footer-heading">The salt is here</h2>
+      
+      <div class="footer-col-wrapper">
+        <div class="footer-col footer-col-1">
+          <ul class="contact-list">
+            <li class="p-name">The salt is here</li>
+            <li><a href="mailto:mustykaoje00@gmail.com">mustykaoje00@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-2">
+          <ul class="social-media-list">
+            <li><a href="https://github.com/sau5e">github</a></li>
+            <li><a href="https://www.instagram.com/sau5age_/">instagram</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-3">
+          <p>a fortress on the internet for poorly researched ideas</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
